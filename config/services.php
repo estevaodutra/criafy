@@ -90,6 +90,12 @@ return [
     ],
 
     // Instagram
+    'instagram_unified' => [
+        'client_id' => env('INSTAGRAM_UNIFIED_CLIENT_ID'),
+        'client_secret' => env('INSTAGRAM_UNIFIED_CLIENT_SECRET'),
+        'config_id' => env('INSTAGRAM_UNIFIED_CONFIG_ID'),
+    ],
+
     'instagram' => [
         'client_id' => env('INSTAGRAM_CLIENT_ID'),
         'client_secret' => env('INSTAGRAM_CLIENT_SECRET'),
