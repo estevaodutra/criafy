@@ -36,6 +36,7 @@ const confirm = (): void => {
 <template>
     <AlertDialog :open="open" @update:open="onOpenChange">
         <AlertDialogContent
+            disable-outside-pointer-events
             class="gap-0 px-0 pt-6 pb-0 sm:max-w-[512px]"
             :data-testid="testId"
         >

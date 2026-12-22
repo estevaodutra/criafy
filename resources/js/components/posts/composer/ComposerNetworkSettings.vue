@@ -33,12 +33,15 @@ const props = withDefaults(
         pinterestBoards?: PinterestBoardsPayload | null;
         tiktokCreatorInfo?: ChannelTikTokCreatorInfo | null;
         disabled?: boolean;
+        /** Each post carries its own title, so the settings offer none. */
+        titlePerPost?: boolean;
     }>(),
     {
         platformConfig: null,
         pinterestBoards: null,
         tiktokCreatorInfo: null,
         disabled: false,
+        titlePerPost: false,
     },
 );
 
@@ -152,6 +155,7 @@ const aiGenerated = computed({
             :content="destination.content"
             :meta="destination.meta"
             :disabled="disabled"
+            :title-per-post="titlePerPost"
             @update:meta="update"
         />
         <PinterestSettings
@@ -162,6 +166,7 @@ const aiGenerated = computed({
             :meta="destination.meta"
             :platform-index="platformIndex"
             :disabled="disabled"
+            :title-per-post="titlePerPost"
             @update:meta="update"
         />
         <LinkedInSettings

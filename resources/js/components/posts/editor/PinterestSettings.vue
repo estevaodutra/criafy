@@ -21,11 +21,14 @@ interface Props {
     meta: Record<string, any>;
     platformIndex: number;
     disabled?: boolean;
+    /** The title is set on each post, outside these settings. */
+    titlePerPost?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
     disabled: false,
     boardsTruncated: false,
+    titlePerPost: false,
 });
 
 const emit = defineEmits<{
@@ -80,6 +83,7 @@ const ids = computed(() => ({
 <template>
     <SettingsSection>
         <SettingsRow
+            v-if="!titlePerPost"
             :label="$t('posts.form.pinterest.title')"
             :label-for="ids.title"
             align-top

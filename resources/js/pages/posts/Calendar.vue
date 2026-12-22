@@ -27,6 +27,7 @@ import ConfirmDeleteModal from '@/components/ConfirmDeleteModal.vue';
 import LabelFilter from '@/components/labels/LabelFilter.vue';
 import PostChannelFilter from '@/components/posts/PostChannelFilter.vue';
 import ScheduleViewSwitch from '@/components/posts/ScheduleViewSwitch.vue';
+import BulkPostsMenu from '@/components/publish/BulkPostsMenu.vue';
 import CalendarCustomTimeDialog from '@/components/publish/CalendarCustomTimeDialog.vue';
 import CalendarDragAnnouncer from '@/components/publish/CalendarDragAnnouncer.vue';
 import CalendarMonthGrid from '@/components/publish/CalendarMonthGrid.vue';
@@ -36,6 +37,7 @@ import CalendarUndatedPanel from '@/components/publish/CalendarUndatedPanel.vue'
 import PublishFilterMenu from '@/components/publish/PublishFilterMenu.vue';
 import PublishHeader from '@/components/publish/PublishHeader.vue';
 import { Button } from '@/components/ui/button';
+import { ButtonGroup } from '@/components/ui/button-group';
 import { useCalendarAnnouncer } from '@/composables/calendar/useCalendarAnnouncer';
 import {
     calendarDragKey,
@@ -588,19 +590,21 @@ const goToDay = (key: string): void => {
 
         <template #header-actions>
             <div class="flex items-center gap-2">
-                <Button
-                    v-if="canCreatePost"
-                    variant="outline"
-                    class="max-sm:w-8 max-sm:px-0"
-                    :aria-label="$t('calendar.new_post')"
-                    data-testid="calendar-new-post"
-                    @click="newPost"
-                >
-                    <IconPlus class="size-4" />
-                    <span class="max-sm:sr-only">{{
-                        $t('calendar.new_post')
-                    }}</span>
-                </Button>
+                <ButtonGroup v-if="canCreatePost">
+                    <Button
+                        variant="outline"
+                        class="max-sm:w-8 max-sm:px-0"
+                        :aria-label="$t('calendar.new_post')"
+                        data-testid="calendar-new-post"
+                        @click="newPost"
+                    >
+                        <IconPlus class="size-4" />
+                        <span class="max-sm:sr-only">{{
+                            $t('calendar.new_post')
+                        }}</span>
+                    </Button>
+                    <BulkPostsMenu :social-account-ids="composerAccounts()" />
+                </ButtonGroup>
             </div>
         </template>
 
