@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Enums\Analytics\ExportFormat;
 use App\Http\Controllers\App\ApiKeyController;
 use App\Http\Controllers\App\BillingController;
+use App\Http\Controllers\App\BulkPostController;
 use App\Http\Controllers\App\CanvaController;
 use App\Http\Controllers\App\ChangelogEntryReactionController;
 use App\Http\Controllers\App\ChangelogEntryViewController;
@@ -254,6 +255,8 @@ Route::middleware(['auth', EnsureAccountReady::class, EnsureHasWorkspace::class]
     Route::get('posts/composer/accounts/{account}', [ComposerAccountDataController::class, 'show'])->name('app.posts.composer.account');
     Route::get('posts/composer/accounts/{account}/taken-slots', [ComposerAccountDataController::class, 'takenSlots'])->name('app.posts.composer.taken-slots');
     Route::get('posts/create', [PostController::class, 'create'])->name('app.posts.create');
+    Route::get('posts/bulk', [BulkPostController::class, 'create'])->name('app.posts.bulk.create');
+    Route::post('posts/bulk', [BulkPostController::class, 'store'])->name('app.posts.bulk.store');
     Route::post('posts', [PostController::class, 'store'])->name('app.posts.store');
     Route::get('posts/{post}/edit', [PostController::class, 'edit'])->name('app.posts.edit');
     Route::put('posts/{post}', [PostController::class, 'update'])->name('app.posts.update');

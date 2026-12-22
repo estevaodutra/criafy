@@ -42,11 +42,14 @@ interface Props {
     content?: string;
     meta: Record<string, unknown>;
     disabled?: boolean;
+    /** The title is set on each post, outside these settings. */
+    titlePerPost?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
     content: '',
     disabled: false,
+    titlePerPost: false,
 });
 const emit = defineEmits<{
     'update:meta': [value: Record<string, unknown>];
@@ -172,6 +175,7 @@ const hasDescriptionError = computed(
 <template>
     <SettingsSection>
         <SettingsRow
+            v-if="!titlePerPost"
             :label="$t('posts.form.youtube.title')"
             :label-for="`youtube-title-${platformIndex}`"
         >
