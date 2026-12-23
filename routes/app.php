@@ -71,6 +71,7 @@ use App\Http\Controllers\Auth\FacebookController;
 use App\Http\Controllers\Auth\GoogleBusinessController;
 use App\Http\Controllers\Auth\InstagramController;
 use App\Http\Controllers\Auth\InstagramFacebookController;
+use App\Http\Controllers\Auth\InstagramUnifiedController;
 use App\Http\Controllers\Auth\LinkedInController;
 use App\Http\Controllers\Auth\MastodonController;
 use App\Http\Controllers\Auth\PinterestController;
@@ -169,6 +170,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('accounts/facebook/callback', [FacebookController::class, 'callback'])->name('app.social.facebook.callback');
 
     Route::get('accounts/instagram/callback', [InstagramController::class, 'callback'])->name('app.social.instagram.callback');
+
+    Route::get('accounts/instagram-unified/callback', [InstagramUnifiedController::class, 'callback'])->name('app.social.instagram-unified.callback');
 
     Route::get('accounts/instagram-facebook/callback', [InstagramFacebookController::class, 'callback'])->name('app.social.instagram-facebook.callback');
 
