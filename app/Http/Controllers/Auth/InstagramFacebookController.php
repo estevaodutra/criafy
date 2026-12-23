@@ -40,6 +40,10 @@ class InstagramFacebookController extends MetaController
 
     public function connect(Request $request): Response
     {
+        if (filled(config('services.instagram_unified.config_id'))) {
+            return app(InstagramUnifiedController::class)->connect($request);
+        }
+
         $this->ensurePlatformEnabled();
 
         $workspace = $request->user()->currentWorkspace;
