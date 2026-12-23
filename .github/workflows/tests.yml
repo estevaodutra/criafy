@@ -82,6 +82,7 @@ jobs:
       - name: Setup test environment
         uses: ./.github/actions/setup-laravel
         with:
+          node: 'true'
           db-port: ${{ job.services.database.ports[matrix.port] }}
           redis-port: ${{ job.services.redis.ports['6379'] }}
 
