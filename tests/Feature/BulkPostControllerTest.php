@@ -3,9 +3,12 @@
 declare(strict_types=1);
 
 use App\Dto\MediaItem;
+use App\Enums\Instagram\TrialGraduation;
+use App\Enums\Media\Type as MediaType;
 use App\Enums\Post\ScheduleMode;
 use App\Enums\Post\Status;
 use App\Enums\PostPlatform\ContentType;
+use App\Enums\SocialAccount\Platform;
 use App\Models\Media;
 use App\Models\Post;
 use App\Models\SocialAccount;
@@ -168,4 +171,33 @@ test('an incomplete post is refused', function (array $overrides, string $field)
 test('guests cannot reach the bulk page or save posts', function () {
     $this->get(route('app.posts.bulk.create'))->assertRedirect(route('login'));
     $this->postJson(route('app.posts.bulk.store'))->assertUnauthorized();
+});
+
+test('a video of the batch is scheduled as a trial reel', function () {
+    $instagram = SocialAccount::factory()->create([
+        'workspace_id' => $this->workspace->id,
+        'platform' => Platform::InstagramFacebook,
+    ]);
+    $video = Media::factory()->stored()->temporaryUpload($this->workspace)->create([
+        'type' => MediaType::Video,
+        'mime_type' => 'video/mp4',
+        'meta' => ['duration' => 20, 'width' => 1080, 'height' => 1920],
+    ]);
+
+    $this->actingAs($this->user)
+        ->postJson(route('app.posts.bulk.store'), bulkPostPayload([
+            'media' => [MediaItem::fromMedia($video)->toArray()],
+            'destinations' => [[
+                'social_account_id' => $instagram->id,
+                'content_type' => ContentType::InstagramReel->value,
+                'meta' => ['trial_graduation' => TrialGraduation::Performance->value, 'collaborators' => []],
+            ]],
+        ]))
+        ->assertCreated();
+
+    $post = Post::query()->sole();
+
+    expect($post->content_type)->toBe(ContentType::InstagramReel)
+        ->and($post->status)->toBe(Status::Scheduled)
+        ->and(data_get($post->meta, 'trial_graduation'))->toBe(TrialGraduation::Performance->value);
 });

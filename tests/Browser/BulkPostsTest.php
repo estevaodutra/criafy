@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use App\Enums\Post\Status;
+use App\Enums\PostPlatform\ContentType;
+use App\Enums\SocialAccount\Platform;
 use App\Models\Post;
 use App\Models\SocialAccount;
 use App\Models\User;
@@ -125,5 +127,44 @@ test('leaving with files not saved yet asks first', function () {
     waitForPath($page, route('app.posts.index', absolute: false));
 
     expect(Post::query()->count())->toBe(0);
+    $page->assertNoJavaScriptErrors();
+});
+
+test('one choice makes the posts of every picked Instagram channel trial reels', function () {
+    $linkedin = seedBulkPosts();
+    $channels = SocialAccount::factory()->count(2)->sequence(
+        ['platform' => Platform::InstagramFacebook],
+        ['platform' => Platform::Instagram],
+    )->create(['workspace_id' => $linkedin->workspace_id, 'timezone' => 'UTC']);
+    [$first, $second] = $channels->all();
+
+    $page = visit(route('app.posts.bulk.create', ['channels' => [$linkedin->id]]))->resize(1280, 900);
+    waitFor($page, '@bulk-posts-page');
+    waitForGone($page, '@bulk-trial-reel-section');
+    $page->click("@bulk-channel-{$first->id}");
+    waitFor($page, '@bulk-trial-reel-section');
+    $page->click('@bulk-trial-reel-auto');
+    waitFor($page, '@bulk-trial-reel-check');
+    $page->click("@bulk-channel-{$second->id}");
+    waitForState($page, "@bulk-options-{$second->id} [data-testid=\"instagram-trial-reel-SS_PERFORMANCE\"]", "element.dataset.state === 'checked'");
+
+    $page->click('@bulk-trial-reel-off');
+    waitForGone($page, '@instagram-trial-reel');
+    $page->click('@bulk-trial-reel-manual');
+    waitForCount($page, '@instagram-trial-reel-MANUAL[data-state="checked"]', 2);
+
+    // The fixture is an image, which only a draft may hold as a reel.
+    pickBulkFiles($page, ['one.png']);
+    waitForCount($page, '@bulk-post', 1);
+    waitForState($page, '@bulk-schedule', 'element.disabled');
+    waitForState($page, '@bulk-save-drafts', '!element.disabled');
+    $page->click('@bulk-save-drafts');
+    waitForPath($page, route('app.posts.index', absolute: false));
+
+    $posts = Post::query()->whereIn('social_account_id', $channels->pluck('id'))->get();
+
+    expect($posts)->toHaveCount(2)
+        ->and($posts->every(fn (Post $post): bool => $post->content_type === ContentType::InstagramReel))->toBeTrue()
+        ->and($posts->every(fn (Post $post): bool => data_get($post->meta, 'trial_graduation') === 'MANUAL'))->toBeTrue();
     $page->assertNoJavaScriptErrors();
 });

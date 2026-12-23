@@ -29,6 +29,9 @@ return [
         'title' => 'Opcje kanałów',
         'description' => 'Te opcje dotyczą wszystkich postów.',
     ],
+    'trial_reel' => [
+        'description' => 'Każdy film trafia jako rolka testowa na wszystkie wybrane kanały na Instagramie.',
+    ],
     'schedule' => [
         'title' => 'Harmonogram',
         'spread' => 'Rozłóż na dni',

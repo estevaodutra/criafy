@@ -13,6 +13,7 @@ import ContentTypeRadioGroup from '@/components/posts/editor/ContentTypeRadioGro
 import BulkFilePicker from '@/components/publish/bulk/BulkFilePicker.vue';
 import BulkPostRow from '@/components/publish/bulk/BulkPostRow.vue';
 import BulkSchedule from '@/components/publish/bulk/BulkSchedule.vue';
+import BulkTrialReel from '@/components/publish/bulk/BulkTrialReel.vue';
 import { Button } from '@/components/ui/button';
 import { useUnsavedChanges } from '@/composables/composer/useUnsavedChanges';
 import {
@@ -71,6 +72,8 @@ const {
     hasValidSchedule,
     titleNetworks,
     postsWithIssues,
+    instagramAccounts,
+    trialReel,
 } = bulk;
 
 /** File names as picked: the server keeps them in lower case. */
@@ -322,6 +325,26 @@ const schedule = (): void => void save(PostStatus.Scheduled);
                         </span>
                     </button>
                 </div>
+            </section>
+
+            <section
+                v-if="filled(instagramAccounts)"
+                class="flex flex-col gap-4"
+                data-testid="bulk-trial-reel-section"
+            >
+                <div>
+                    <h2 class="font-heading text-base font-medium">
+                        {{ $t('posts.form.instagram.trial_reel.label') }}
+                    </h2>
+                    <p class="text-sm text-muted-foreground">
+                        {{ $t('bulk_posts.trial_reel.description') }}
+                    </p>
+                </div>
+                <BulkTrialReel
+                    :value="trialReel"
+                    :disabled="saving"
+                    @update:value="bulk.setTrialReel"
+                />
             </section>
 
             <section class="flex flex-col gap-4">

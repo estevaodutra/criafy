@@ -44,3 +44,12 @@ export interface BulkScheduleRule {
     /** `HH:mm` of the day's last post; unused with one post a day. */
     lastTime: string;
 }
+
+/** `meta.trial_graduation` of a reel; empty when it is not a trial. */
+export const TrialReel = {
+    Off: '',
+    Auto: 'SS_PERFORMANCE',
+    Manual: 'MANUAL',
+} as const;
+
+export type TrialReelValue = (typeof TrialReel)[keyof typeof TrialReel];

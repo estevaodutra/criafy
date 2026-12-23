@@ -29,6 +29,9 @@ return [
         'title' => 'Channel options',
         'description' => 'These options apply to every post.',
     ],
+    'trial_reel' => [
+        'description' => 'Every video goes out as a trial reel on all the Instagram channels you picked.',
+    ],
     'schedule' => [
         'title' => 'Schedule',
         'spread' => 'Spread over days',
