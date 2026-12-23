@@ -29,6 +29,9 @@ return [
         'title' => 'Kanaalopties',
         'description' => 'Deze opties gelden voor alle posts.',
     ],
+    'trial_reel' => [
+        'description' => 'Elke video gaat als test-reel naar alle gekozen Instagram-kanalen.',
+    ],
     'schedule' => [
         'title' => 'Planning',
         'spread' => 'Over dagen verdelen',

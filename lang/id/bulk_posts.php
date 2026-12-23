@@ -29,6 +29,9 @@ return [
         'title' => 'Opsi saluran',
         'description' => 'Opsi ini berlaku untuk semua postingan.',
     ],
+    'trial_reel' => [
+        'description' => 'Setiap video diposting sebagai tes reel di semua saluran Instagram yang kamu pilih.',
+    ],
     'schedule' => [
         'title' => 'Jadwal',
         'spread' => 'Sebar ke beberapa hari',

@@ -29,6 +29,9 @@ return [
         'title' => 'チャンネルの設定',
         'description' => 'この設定はすべての投稿に適用されます。',
     ],
+    'trial_reel' => [
+        'description' => '各動画は、選んだすべてのInstagramチャンネルにトライアルリールとして投稿されます。',
+    ],
     'schedule' => [
         'title' => 'スケジュール',
         'spread' => '日ごとに分散',

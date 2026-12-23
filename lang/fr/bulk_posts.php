@@ -29,6 +29,9 @@ return [
         'title' => 'Options des canaux',
         'description' => 'Ces options s\'appliquent à tous les posts.',
     ],
+    'trial_reel' => [
+        'description' => 'Chaque vidéo part en reel test sur tous les canaux Instagram choisis.',
+    ],
     'schedule' => [
         'title' => 'Programmation',
         'spread' => 'Répartir sur plusieurs jours',

@@ -29,6 +29,9 @@ return [
         'title' => 'Kanal seçenekleri',
         'description' => 'Bu seçenekler tüm gönderiler için geçerlidir.',
     ],
+    'trial_reel' => [
+        'description' => 'Her video, seçtiğin tüm Instagram kanallarında deneme Reels olarak yayınlanır.',
+    ],
     'schedule' => [
         'title' => 'Planlama',
         'spread' => 'Günlere yay',

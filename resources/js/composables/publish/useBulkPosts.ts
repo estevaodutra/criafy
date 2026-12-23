@@ -31,8 +31,11 @@ import {
     BulkScheduleMode,
     type BulkScheduleModeValue,
     type BulkScheduleRule,
+    TrialReel,
+    type TrialReelValue,
 } from '@/types/bulk-post';
 import {
+    ContentType,
     type ContentTypeValue,
     MEDIALESS_CONTENT_TYPES,
 } from '@/types/content-type';
@@ -50,6 +53,11 @@ export const MAX_BULK_POSTS = 100;
 const TITLED_PLATFORMS: readonly PlatformValue[] = [
     Platform.YouTube,
     Platform.Pinterest,
+];
+
+const INSTAGRAM_PLATFORMS: readonly PlatformValue[] = [
+    Platform.Instagram,
+    Platform.InstagramFacebook,
 ];
 
 /** A channel option every post shares, unlike the title, which each post has. */
@@ -208,6 +216,81 @@ export const useBulkPosts = (
         pendingPosts.value.filter((post) => filled(mediaIssues(post))),
     );
 
+    const instagramAccounts = computed(() =>
+        selectedAccounts.value.filter((account) =>
+            INSTAGRAM_PLATFORMS.includes(account.platform),
+        ),
+    );
+
+    const trialReelOf = (id: string): TrialReelValue => {
+        const stored = metas[id]?.trial_graduation;
+        const known = Object.values(TrialReel).find(
+            (value) => value === stored,
+        );
+
+        return known ?? TrialReel.Off;
+    };
+
+    /** The trial reel choice the picked Instagram channels share; null when they differ. */
+    const trialReel = computed((): TrialReelValue | null => {
+        const values = new Set(
+            instagramAccounts.value.map((account) => trialReelOf(account.id)),
+        );
+
+        if (values.size !== 1) {
+            return null;
+        }
+
+        return [...values][0];
+    });
+
+    /** The type each channel had before the trial made it a Reel, to go back to. */
+    const typesBeforeTrial = new Map<string, ContentTypeValue | undefined>();
+
+    const setTrialReelOf = (id: string, value: TrialReelValue): void => {
+        if (blank(value)) {
+            setMeta(id, { ...metas[id], trial_graduation: null });
+            restoreTypeBeforeTrial(id);
+
+            return;
+        }
+
+        if (contentTypes[id] !== ContentType.InstagramReel) {
+            typesBeforeTrial.set(id, contentTypes[id]);
+            contentTypes[id] = ContentType.InstagramReel;
+        }
+
+        // Instagram takes no collaborators on a trial reel.
+        setMeta(id, {
+            ...metas[id],
+            trial_graduation: value,
+            collaborators: [],
+        });
+    };
+
+    const restoreTypeBeforeTrial = (id: string): void => {
+        if (!typesBeforeTrial.has(id)) {
+            return;
+        }
+
+        const previous = typesBeforeTrial.get(id);
+        typesBeforeTrial.delete(id);
+
+        if (filled(previous)) {
+            contentTypes[id] = previous;
+
+            return;
+        }
+
+        delete contentTypes[id];
+    };
+
+    /** Makes every picked Instagram channel publish trial reels, or none. */
+    const setTrialReel = (value: TrialReelValue): void =>
+        instagramAccounts.value.forEach((account) =>
+            setTrialReelOf(account.id, value),
+        );
+
     const toggleAccount = (id: string): void => {
         optionErrors.value = [];
 
@@ -219,11 +302,25 @@ export const useBulkPosts = (
             return;
         }
 
+        const sharedTrial = trialReel.value;
         selectedIds.value = [...selectedIds.value, id];
+
+        const isInstagram = instagramAccounts.value.some(
+            (account) => account.id === id,
+        );
+
+        if (isInstagram && filled(sharedTrial)) {
+            setTrialReelOf(id, sharedTrial);
+        }
     };
 
     const setContentType = (id: string, value: ContentTypeValue): void => {
+        typesBeforeTrial.delete(id);
         contentTypes[id] = value;
+
+        if (value !== ContentType.InstagramReel && filled(trialReelOf(id))) {
+            setMeta(id, { ...metas[id], trial_graduation: null });
+        }
     };
 
     const setMeta = (id: string, value: Record<string, unknown>): void => {
@@ -412,6 +509,9 @@ export const useBulkPosts = (
         pickedContentType,
         contentTypeFor,
         mediaIssues,
+        instagramAccounts,
+        trialReel,
+        setTrialReel,
         toggleAccount,
         setContentType,
         setMeta,

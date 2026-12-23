@@ -29,6 +29,9 @@ return [
         'title' => '频道选项',
         'description' => '这些选项适用于所有帖子。',
     ],
+    'trial_reel' => [
+        'description' => '每个视频都会以试播 Reels 的形式发布到您选择的所有 Instagram 频道。',
+    ],
     'schedule' => [
         'title' => '排期',
         'spread' => '分散到多天',

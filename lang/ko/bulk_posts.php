@@ -29,6 +29,9 @@ return [
         'title' => '채널 옵션',
         'description' => '이 옵션은 모든 게시물에 적용됩니다.',
     ],
+    'trial_reel' => [
+        'description' => '각 동영상은 선택한 모든 Instagram 채널에 체험판 릴스로 게시됩니다.',
+    ],
     'schedule' => [
         'title' => '일정',
         'spread' => '여러 날에 나누기',
